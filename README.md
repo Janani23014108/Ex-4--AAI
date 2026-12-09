@@ -1,7 +1,7 @@
-<H3>ENTER YOUR NAME</H3>
-<H3>ENTER YOUR REGISTER NO.</H3>
+<H3>NAME: J.JANANI</H3>
+<H3>REGISTER NO: 212223230085</H3>
 <H3>EX. NO.4</H3>
-<H3>DATE:</H3>
+<H3>DATE:23/11/2026 </H3>
 <H1 ALIGN =CENTER> Implementation of Hidden Markov Model</H1>
 
 ## Aim: 
@@ -21,11 +21,40 @@ Step 8:Calculate the probability of the observed sequence by summing the last ro
 Step 9:Find the most likely sequence of hidden states by selecting the hidden state with the highest probability at each time step based on the alpha matrix.<br>
 
 ## Program:
-Insert your Program here
+```
+
+import numpy as np
+
+prior_probs=np.array([0.5,0.1,0.4])
+transition_probs=np.array([[0.5,0.3,0.2],[0.4,0.2,0.4],[0.0,0.3,0.7]])
+emission_probs=np.array([[0.1,0.9],[0.4,0.6],[0.8,0.2]])
+
+observationseq=[0,1,0,1]
+alpha=np.zeros((len(observationseq),len(prior_probs)))
+alpha[0,:]=prior_probs*emission_probs[:,observationseq[0]]
+for i in range(1,len(observationseq)):
+    for j in range(len(prior_probs)):
+        alpha[i,j]=emission_probs[j,observationseq[i]]*np.sum(alpha[i-1:]*transition_probs[:,j])
+print(alpha)
+
+max_likelihood_seq=[]
+
+for i in range(len(observationseq)):
+    t=np.argmax(alpha[i])
+    if t==0:
+        max_likelihood_seq.append("Rainy")
+    elif t==1:
+        max_likelihood_seq.append("Cloudy")
+    elif t==2:
+        max_likelihood_seq.append("Sunny")
+        
+print(max_likelihood_seq)
+
+```
 
 ## Output:
-Show your results here
+<img width="647" height="200" alt="715482360-44bdd056-a621-4a9e-ad0a-36f2210d69e3" src="https://github.com/user-attachments/assets/cc5d5f18-6016-405b-ae58-8dd55ff2a8a8" />
+
 
 ## Result:
 Thus Hidden Markov Model is implemented using python.
-
